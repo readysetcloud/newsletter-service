@@ -355,8 +355,11 @@ describe('the stored shape', () => {
     expect('readAt' in item()).toBe(false);
   });
 
-  it('sets a ttl in the future', () => {
-    expect(item().ttl).toBeGreaterThan(Date.now() / 1000);
+  it('expires the notification 90 days after the event', () => {
+    const { createdAt, ttl } = item();
+
+    expect(createdAt).toBe(EVENT_TIME);
+    expect(ttl).toBe(Math.floor(Date.parse(EVENT_TIME) / 1000) + 90 * 24 * 60 * 60);
   });
 
   it('round-trips an id through its sort key', () => {
